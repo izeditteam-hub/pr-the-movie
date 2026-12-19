@@ -39,6 +39,14 @@ test('start redirects to Hevy with state cookie', () => {
   assert.match(String(res.headers['set-cookie']), /prm_state=/);
 });
 
+test('start explains a missing configuration', () => {
+  const id = process.env.HEVY_CLIENT_ID; delete process.env.HEVY_CLIENT_ID;
+  const res = mockRes(); start({ headers: {} }, res);
+  process.env.HEVY_CLIENT_ID = id;
+  assert.equal(res.statusCode, 503);
+  assert.match(res.body, /HEVY_CLIENT_ID/);
+});
+
 test('callback rejects wrong state', async () => {
   const res = mockRes();
   await callback({ url: '/api/auth/callback?code=c&state=bad', headers: { cookie: 'prm_state=good' } }, res);
