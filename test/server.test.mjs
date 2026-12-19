@@ -17,6 +17,13 @@ function mockRes() {
     end(b = '') { this.body = b; this.done = true; } };
 }
 
+test('session key falls back to the client secret', async () => {
+  const saved = process.env.SESSION_SECRET; delete process.env.SESSION_SECRET;
+  const t = seal({ b: 2 }); assert.deepEqual(unseal(t), { b: 2 });
+  process.env.SESSION_SECRET = saved;
+  assert.equal(unseal(t), null); // different key
+});
+
 test('session round trip and tamper check', () => {
   const t = seal({ a: 1 });
   assert.deepEqual(unseal(t), { a: 1 });

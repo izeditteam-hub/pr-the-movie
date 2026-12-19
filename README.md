@@ -56,7 +56,7 @@ Read-only scopes (`read-workout`, `read-exercise`). Tokens are kept in an AES-25
 ## Run it yourself
 
 1. Create an OAuth app at developers.hevy.com/apps with scopes `read-workout` and `read-exercise`, redirect URI `https://<your-domain>/api/auth/callback`.
-2. Deploy to Vercel (static `public/` plus the functions in `api/`) and set the variables from `.env.example`.
+2. Import the repository in Vercel and set `HEVY_CLIENT_ID` and `HEVY_CLIENT_SECRET`. `APP_URL` and `SESSION_SECRET` are optional (see `.env.example`).
 3. `npm test` runs the unit tests (Node 20+).
 
 `node scripts/render.mjs renders --video` renders the demo trailer offline (needs `puppeteer-core`, a Chromium in `CHROME_PATH`, and ffmpeg).
