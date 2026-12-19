@@ -1,0 +1,12 @@
+{
+  "name": "pr-the-movie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Your Hevy training history, cut as a blockbuster trailer.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "render": "node scripts/render.mjs renders --video"
+  }
+}

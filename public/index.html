@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PR: The Movie · your training as a blockbuster trailer</title>
+  <meta name="description" content="Connect your Hevy account and get a 30-second blockbuster trailer of your training history. An independent companion app for Hevy.">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="stage">
+    <header class="marquee">
+      <p class="eyebrow" data-i18n="eyebrow">NOW SHOWING</p>
+      <h1>PR<span>:</span> The Movie</h1>
+      <p class="tagline" data-i18n="tagline"></p>
+    </header>
+
+    <section class="screen" aria-label="Trailer">
+      <canvas id="film" width="1080" height="1920"></canvas>
+      <button id="play" class="play" aria-label="Play">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 20 L46 32 L26 44 Z" fill="currentColor"/></svg>
+      </button>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <nav class="styles" aria-label="Style">
+      <button class="chip" data-style="epic">Blockbuster</button>
+      <button class="chip" data-style="arthouse">Arthouse</button>
+      <button class="chip" data-style="vhs">VHS 1986</button>
+    </nav>
+
+    <nav class="controls">
+      <a id="connect" class="btn primary" href="/api/auth/start" data-i18n="connect"></a>
+      <button id="demo" class="btn" data-i18n="demo"></button>
+      <button id="record" class="btn primary" hidden data-i18n="record"></button>
+      <a id="download" class="btn" hidden data-i18n="download"></a>
+      <button id="share" class="btn" hidden data-i18n="share"></button>
+    </nav>
+
+    <footer class="credits">
+      <span id="who"></span>
+      <a id="logout" href="/api/auth/logout" hidden data-i18n="logout"></a>
+      <span class="lang"><a href="?lang=en">EN</a> · <a href="?lang=ru">RU</a></span>
+      <a href="/privacy.html" data-i18n="privacy"></a>
+      <span class="small">Independent companion app. Not affiliated with or endorsed by Hevy.</span>
+    </footer>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
